@@ -546,17 +546,34 @@ function is2027Unlocked(d: Date) {
   return d <= today;
 }
 
+const signoffs = [
+  'Until the next little note, I am cheering for you. ♡',
+  'With a heart that keeps finding new reasons to adore you. ♡',
+  'Always in your corner, especially on the ordinary days. ♡',
+  'Sending you the gentlest hug through these words. ♡',
+  'Still choosing you in all the quiet ways. ♡',
+  'May something kind find you today. With love. ♡',
+  'One more reminder, from someone very fond of you. ♡',
+  'Keep a little room in your day for wonder. ♡',
+  'If you need a smile, let this note be the beginning. ♡',
+  'With affection that does not need a special occasion. ♡',
+];
+
 function generateLetter(index: number, d: Date) {
   const expression = expressions[index % expressions.length];
   const opening = openings[index % openings.length];
+  const observation = observations[(index * 5) % observations.length];
   const idea = dailyIdeas[index];
+  const reflection = middle[(index * 3) % middle.length];
+  const closing = endings[(index * 7) % endings.length];
   return {
     id: index,
     date: d,
     title: `${monthNames[d.getMonth()].toUpperCase()} ${d.getDate()}, 2027`,
     theme: themes[index % themes.length],
     expression,
-    note: `${opening}\n\n${idea}\n\nKeep blooming, Miss Sunflower. ♡`,
+    note: [opening, observation, idea, reflection, closing].join('\n\n'),
+    signoff: signoffs[index % signoffs.length],
   };
 }
 
@@ -570,8 +587,13 @@ const letters = (() => {
   return result;
 })();
 
-if (letters.length !== 365 || new Set(letters.map(letter => letter.note)).size !== 365) {
-  throw new Error('The 2027 daily letter collection must contain exactly 365 unique notes.');
+if (
+  letters.length !== 365
+  || new Set(letters.map(letter => letter.note)).size !== 365
+  || new Set(letters.map(letter => dateKey(letter.date))).size !== 365
+  || letters.some(letter => !letter.note.trim() || !letter.expression.original.trim())
+) {
+  throw new Error('The 2027 collection must contain 365 dated, non-empty, unique daily letters.');
 }
 
 const specialLetters = [
@@ -601,6 +623,61 @@ const reasons = [
  'The fact that you are irreplaceable','How every day is sweeter when it includes you'
 ];
 
+const reasonNotes = [
+  "You make an ordinary day feel like it has a little story tucked inside it.",
+  "Even the smallest expression of yours can stay in my thoughts long after the moment passes.",
+  "Your joy has a way of travelling; it makes other people feel lighter too.",
+  "You care with intention, and that says more about you than grand gestures ever could.",
+  "I get to admire not only who you are today, but the person you keep choosing to become.",
+  "The details that make you different are exactly the details I would never want changed.",
+  "Your laugh is one of those sounds I would happily recognise in a crowded room.",
+  "You keep finding a way forward, even when you do not give yourself enough credit.",
+  "Your kindness does not ask for an audience. That makes it even more beautiful.",
+  "You make people feel heard instead of merely waiting for their turn to speak.",
+  "You still make room for questions, wonder and new discoveries.",
+  "Your tenderness is not a weakness; it is one of the strongest things about you.",
+  "You keep trying, and I hope you know how much quiet courage that takes.",
+  "There is a calm in your presence that makes a moment feel less hurried.",
+  "Your choices have a personality of their own, and I love noticing the little details.",
+  "You know when to pause and let a moment mean something.",
+  "You notice the things that are easy to overlook, and that is a lovely way to move through life.",
+  "Your stories make me want to hear the next sentence.",
+  "You are willing to be honest, even when honesty asks something of you.",
+  "Your dreams deserve room, patience and the chance to become real.",
+  "You know how to find humour without making someone else feel small.",
+  "You have a way of making people feel that they belong.",
+  "You remember details because people matter to you.",
+  "You have met difficult moments and still kept your capacity for warmth.",
+  "You allow yourself another beginning instead of treating one setback as the ending.",
+  "There is comfort in the sound of your voice, even in a simple hello.",
+  "You offer patience in moments when it would be easier to rush.",
+  "Your imagination gives familiar things a fresh little doorway.",
+  "You make affection feel like something safe to give and receive.",
+  "You continue to grow without having to become less gentle.",
+  "The small rituals you create give ordinary days a sense of belonging.",
+  "You try to understand what another person might be carrying.",
+  "Your questions show that you want to understand, not simply appear right.",
+  "You are learning to give yourself the grace you would offer someone else.",
+  "You turn effort into movement, one honest step at a time.",
+  "You let yourself be seen, even when being vulnerable takes courage.",
+  "Your smile feels like a moment of sunshine arriving unexpectedly.",
+  "You protect the people and principles that matter to you.",
+  "Your imagination makes room for possibilities that were not there before.",
+  "You can share silence without making it feel awkward or empty.",
+  "You keep a little hope alive, even when the day gives you reasons not to.",
+  "You do not need to imitate anyone to be interesting.",
+  "Your everyday choices can hold more love than a grand speech.",
+  "You can make a place feel welcoming simply by being present in it.",
+  "You can disagree without forgetting the humanity of the person in front of you.",
+  "You stay open to learning, and that keeps your world growing.",
+  "You bloom in your own way; there is no need to borrow anyone else’s season.",
+  "You deserve good things without having to prove that you have earned them.",
+  "Your joy does not need to be loud to be felt.",
+  "You see the world with a perspective that belongs only to you.",
+  "There is no substitute for the particular person you are.",
+  "The day feels more complete when it includes a thought of you."
+];
+
 const gardenMessages = [
  'You bring light to ordinary places.','Your kindness has roots.','Keep growing in your own season.',
  'You are allowed to rest.','Your smile is worth noticing.','There is strength in your softness.',
@@ -609,9 +686,24 @@ const gardenMessages = [
 ];
 
 const starMessages = [
- 'I noticed the way you made today a little brighter.','You crossed my mind, so I smiled.',
- 'A small star for every quiet strength you carry.','You are worth looking up for.',
- 'Some thoughts become constellations when they are yours.','There is a place for you among beautiful things.',
+ 'I noticed the way you made today a little brighter.',
+ 'You crossed my mind, so I smiled.',
+ 'A small star for every quiet strength you carry.',
+ 'You are worth looking up for.',
+ 'Some thoughts become constellations when they are yours.',
+ 'There is a place for you among beautiful things.',
+ 'I hope a gentle surprise finds you before the day is over.',
+ 'If the sky could keep a note, it would keep this one for you.',
+ 'You do not have to shine every minute to be loved.',
+ 'Somewhere, someone is grateful that your story exists.',
+ 'May tonight leave a little peace beside your pillow.',
+ 'Your dreams deserve a sky wide enough to hold them.',
+ 'A quiet wish for your happiness is travelling your way.',
+ 'Even the stars take their time becoming visible.',
+ 'You are allowed to be a work in progress and a wonder at once.',
+ 'Let this tiny light remind you to be kind to yourself.',
+ 'There is still so much beauty waiting to meet you.',
+ 'If today was difficult, I hope tomorrow is softer.',
 ];
 
 /*
@@ -665,7 +757,7 @@ function Flower({i,onClick}:{i:number,onClick:(m:string)=>void}) {
 
 function Intro({onClose}:{onClose:()=>void}) {
   const [opened,setOpened] = useState(false);
-  const open = () => { setOpened(true); setTimeout(onClose,5200); };
+  const open = () => setOpened(true);
   return <div className={`intro ${opened?'is-open':''}`}>
     <div className="intro-sunbeam" />
     <div className="intro-garden" aria-hidden="true">
@@ -691,6 +783,7 @@ function Intro({onClose}:{onClose:()=>void}) {
         <p>A tiny universe filled with little reminders, beautiful words, unexpected smiles and 365 reasons to remember how special you are.</p>
         <p>One day at a time. One little love letter at a time.</p>
         <p className="script">Welcome to your little universe. ♡</p>
+        <button className="intro-enter" onClick={onClose}>Enter my little universe ♡</button>
       </div>}
     </div>
   </div>
@@ -719,7 +812,7 @@ function LetterModal({letter,onClose}:{letter:any,onClose:()=>void}) {
       <p className="eyebrow letter-date">{letter.title}</p>
       <p className="theme">{letter.theme}</p>
       {letter.id % 7 === 0 && <div className="daily-photo" aria-label="Daily photograph">
-        <img src={sunflowerPhotos[letter.id % sunflowerPhotos.length]} alt="A photograph of Miss Sunflower" />
+        <img loading="lazy" src={sunflowerPhotos[letter.id % sunflowerPhotos.length]} alt="A photograph of Miss Sunflower" />
         <span>one little moment, kept for you</span>
       </div>}
       <div className="language-card">
@@ -727,7 +820,7 @@ function LetterModal({letter,onClose}:{letter:any,onClose:()=>void}) {
         <div className="expression"><strong>{letter.expression.original}</strong><span>{letter.expression.pronunciation}</span><em>{letter.expression.meaning}</em></div>
       </div>
       <div className="letter-copy">{letter.note.split('\n\n').map((p:string,i:number)=><p key={i}>{p}</p>)}</div>
-      <p className="signature">With a little more love than yesterday.</p>
+      <p className="signature">{letter.signoff || 'With a little more love than yesterday.'}</p>
       <button className={`favourite ${favourite?'active':''}`} onClick={toggle}>{favourite?'♥ Saved to favourites':'♡ Save this letter'}</button>
     </article>
   </div>
@@ -743,7 +836,10 @@ function App() {
       && localStorage.getItem('sunflower-new-year-2027-dismissed') !== 'done'
     ) && localStorage.getItem('sunflower-intro') !== 'done'
   );
-  const [month,setMonth] = useState(0);
+  const [month,setMonth] = useState(() => {
+    const now = new Date();
+    return now.getFullYear() === 2027 ? now.getMonth() : 0;
+  });
   const [selected,setSelected] = useState<any>(null);
   const [notice,setNotice] = useState('');
   const [opened,setOpened] = useState<number[]>(() => JSON.parse(localStorage.getItem('sunflower-opened') || '[]'));
@@ -759,6 +855,18 @@ function App() {
   const [musicAvailable,setMusicAvailable] = useState(true);
   const [musicInvitation,setMusicInvitation] = useState(false);
   const [photoViewer,setPhotoViewer] = useState<string|null>(null);
+
+  useEffect(() => {
+    if (!selected && !special && !photoViewer) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (photoViewer) setPhotoViewer(null);
+      else if (special) setSpecial(null);
+      else if (selected) setSelected(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selected, special, photoViewer]);
 
   const stopFade = () => {
     if (fadeTimerRef.current !== null) {
@@ -902,21 +1010,21 @@ function App() {
         <div className="section-heading"><p className="eyebrow">A LITTLE COLLECTION OF YOU</p><h2>Little pieces of you.</h2><p>A few moments, held softly between the pages.</p></div>
         <div className="scrapbook">
           <button className="scrap-frame scrap-polaroid" onClick={()=>setPhotoViewer(sunflowerPhotos[1])}>
-            <img src={sunflowerPhotos[1]} alt="Miss Sunflower at a temple" />
+            <img loading="lazy" src={sunflowerPhotos[1]} alt="Miss Sunflower" />
             <span>the day the flowers<br/><em>felt lucky</em></span>
           </button>
           <div className="scrap-note scrap-note-one"><small>REMEMBER THIS</small><p>Even an ordinary afternoon can become a lovely memory when you are in it.</p></div>
           <button className="scrap-frame scrap-film" onClick={()=>setPhotoViewer(sunflowerPhotos[2])}>
             <span className="film-edge" />
-            <img src={sunflowerPhotos[2]} alt="Miss Sunflower overlooking the city" />
+            <img loading="lazy" src={sunflowerPhotos[2]} alt="Miss Sunflower" />
             <small>MISS SUNFLOWER · 01</small>
           </button>
           <button className="scrap-frame scrap-cafe" onClick={()=>setPhotoViewer(sunflowerPhotos[3])}>
-            <img src={sunflowerPhotos[3]} alt="Miss Sunflower at a cafe" />
+            <img loading="lazy" src={sunflowerPhotos[3]} alt="Miss Sunflower" />
             <span>one ordinary moment,<br/><em>one lovely smile</em></span>
           </button>
           <button className="scrap-frame scrap-mirror" onClick={()=>setPhotoViewer(sunflowerPhotos[4])}>
-            <img src={sunflowerPhotos[4]} alt="Miss Sunflower mirror portrait" />
+            <img loading="lazy" src={sunflowerPhotos[4]} alt="Miss Sunflower" />
             <small>A LITTLE WONDER</small>
           </button>
           <div className="pressed-scrap-flower" aria-hidden="true">✿</div>
@@ -950,14 +1058,14 @@ function App() {
 
       <section className="reasons-section" id="reasons">
         <div className="section-heading"><p className="eyebrow">ONE FOR EVERY WEEK</p><h2>52 little reasons you're wonderful.</h2></div>
-        <div className="reason-grid">{reasons.map((reason,i)=><button className="reason-card" key={reason} onClick={e=>e.currentTarget.classList.toggle('flipped')}><div className="card-inner"><div className="card-front"><small>{String(i+1).padStart(2,'0')}</small><span>{reason}</span></div><div className="card-back"><span>{['A truth worth keeping','A little reminder','Something I hope you know','Because this is very much you'][i%4]}</span><p>{reason}.</p></div></div></button>)}</div>
+        <div className="reason-grid">{reasons.map((reason,i)=><button className="reason-card" key={reason} onClick={e=>e.currentTarget.classList.toggle('flipped')}><div className="card-inner"><div className="card-front"><small>{String(i+1).padStart(2,'0')}</small><span>{reason}</span></div><div className="card-back"><span>{['A truth worth keeping','A little reminder','Something I hope you know','Because this is very much you'][i%4]}</span><p>{reasonNotes[i]}</p></div></div></button>)}</div>
       </section>
 
       <section className="garden-section" id="garden">
         <div className="section-heading light"><p className="eyebrow">EXCLUSIVE TO MISS SUNFLOWER</p><h2>Keep blooming, Miss Sunflower.</h2><p>Even on days when you don't feel like it, remember that you are still growing.</p></div>
         <button className="garden-photo" onClick={()=>setPhotoViewer(sunflowerPhotos[3])} aria-label="Open portrait from the sunflower garden">
           <span className="garden-photo-bloom">❀</span>
-          <img src={sunflowerPhotos[3]} alt="Miss Sunflower in her little garden" />
+          <img loading="lazy" src={sunflowerPhotos[3]} alt="Miss Sunflower" />
           <span className="garden-photo-caption">a face the garden remembers</span>
         </button>
         <div className="garden">{Array.from({length:12}).map((_,i)=><Flower key={i} i={i} onClick={setGardenMessage}/>)}</div>
@@ -982,11 +1090,11 @@ function App() {
       </section>
     </main>
     {selected && <LetterModal letter={selected} onClose={()=>{setSelected(null);setOpened(JSON.parse(localStorage.getItem('sunflower-opened')||'[]'));}}/>}
-    {special && <div className="modal-backdrop" onClick={()=>setSpecial(null)}><article className="special-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSpecial(null)}>×</button><p className="eyebrow">{special[0]}</p><h3>{special[1]}</h3><p>{special[2]}</p><p className="script">{special[3]}</p></article></div>}
+    {special && <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={special[0]} onClick={()=>setSpecial(null)}><article className="special-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSpecial(null)}>×</button><p className="eyebrow">{special[0]}</p><h3>{special[1]}</h3><p>{special[2]}</p><p className="script">{special[3]}</p></article></div>}
     {photoViewer && <div className="photo-lightbox" role="dialog" aria-modal="true" onClick={()=>setPhotoViewer(null)}>
       <button className="photo-close" onClick={()=>setPhotoViewer(null)} aria-label="Close photograph">×</button>
       <figure onClick={e=>e.stopPropagation()}>
-        <img src={photoViewer} alt="Miss Sunflower" />
+        <img loading="lazy" src={photoViewer} alt="Miss Sunflower" />
         <figcaption>Miss Sunflower <span>♡</span></figcaption>
       </figure>
     </div>}

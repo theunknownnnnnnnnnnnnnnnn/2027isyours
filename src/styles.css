@@ -514,3 +514,41 @@
   .sound-waves i{animation:none!important}
   .floating-music-control,.music-invitation{transition:none}
 }
+
+
+/* Accessibility and motion safety net added during the pre-gift quality pass. */
+.intro-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.25rem auto 0;
+  padding: .85rem 1.4rem;
+  border: 1px solid rgba(132, 83, 91, .35);
+  border-radius: 999px;
+  background: #713c4d;
+  color: #fffaf6;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease;
+}
+.intro-enter:hover { transform: translateY(-2px); background: #5e3040; }
+.intro-enter:focus-visible,
+.modal-close:focus-visible,
+.favourite:focus-visible,
+.gift-envelope:focus-visible,
+.skip:focus-visible,
+.new-year-enter:focus-visible {
+  outline: 3px solid #c99a58;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
