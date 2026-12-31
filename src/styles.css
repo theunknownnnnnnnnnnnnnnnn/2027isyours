@@ -552,3 +552,206 @@
     transition-delay: 0ms !important;
   }
 }
+
+
+/* SANDMORPHIC ART DIRECTION — warm, tactile, organic, softly sculpted */
+:root {
+  --sand-base: #F2E8D9;
+  --sand-light: #FFF9EF;
+  --sand-shadow: #D8C8B4;
+  --sand-rose: #E8C9C3;
+  --sand-terracotta: #B87970;
+  --sand-ink: #59464A;
+}
+.calendar-section {
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(255,255,255,.8), transparent 34%),
+    radial-gradient(ellipse at 92% 82%, rgba(219,187,168,.28), transparent 32%),
+    linear-gradient(145deg,#F4EBDD,#F8F0E7 48%,#EFE2D4);
+}
+.calendar-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.8);
+  outline: 0;
+  border-radius: 42px 28px 44px 30px;
+  padding: clamp(22px,3vw,38px);
+  background: linear-gradient(145deg,#FFF9F0,#F1E5D7);
+  box-shadow:
+    18px 18px 42px rgba(154,126,104,.16),
+    -14px -14px 34px rgba(255,255,255,.88),
+    inset 1px 1px 0 rgba(255,255,255,.95),
+    inset -1px -1px 0 rgba(207,185,163,.22);
+}
+.calendar-shell:before,
+.calendar-shell:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.calendar-shell:before {
+  width: 240px;height: 240px;right: -100px;top: -125px;
+  background: radial-gradient(circle,rgba(231,197,185,.32),transparent 68%);
+}
+.calendar-shell:after {
+  width: 200px;height: 200px;left: -110px;bottom: -120px;
+  background: radial-gradient(circle,rgba(222,199,159,.25),transparent 70%);
+}
+.month-nav h3 { color: var(--sand-ink); }
+.month-nav button {
+  width: 48px;height:48px;border-radius: 43% 57% 51% 49%;
+  background: linear-gradient(145deg,#FFFDF8,#EDE0D1);
+  box-shadow: 5px 5px 12px rgba(158,132,112,.18),-5px -5px 12px rgba(255,255,255,.9);
+}
+.month-nav button:active { box-shadow: inset 3px 3px 8px rgba(158,132,112,.2),inset -3px -3px 8px rgba(255,255,255,.9); }
+.months button {
+  border-radius: 999px;
+  padding: 9px 13px;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.months button.active {
+  border: 0;
+  color: #fffaf4;
+  background: linear-gradient(145deg,#B77D79,#95616B);
+  box-shadow: 5px 6px 13px rgba(137,87,91,.2),inset 1px 1px 2px rgba(255,255,255,.28);
+}
+.months button:not(.active):hover { transform: translateY(-2px);background:rgba(255,255,255,.62); }
+.weekdays { border:0;color:#9A8576;font-size:.61rem;letter-spacing:.18em; }
+.days {
+  gap: clamp(7px,1.15vw,13px);
+  padding: 16px 2px 5px;
+}
+.days button {
+  min-height: clamp(54px,7.2vw,88px);
+  border: 0;
+  overflow: visible;
+  border-radius: 34% 43% 36% 46% / 38% 35% 48% 42%;
+  background:
+    radial-gradient(circle at 28% 22%,rgba(255,255,255,.98),rgba(255,255,255,.2) 42%,transparent 60%),
+    linear-gradient(145deg,#FFFDF8,#EDE1D4);
+  box-shadow:
+    7px 8px 15px rgba(153,126,106,.16),
+    -6px -6px 14px rgba(255,255,255,.88),
+    inset 1px 1px 0 rgba(255,255,255,.9),
+    inset -1px -1px 0 rgba(201,177,153,.18);
+  color:#66534E;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .3s ease;
+  animation: sandTileFloat 6s ease-in-out infinite;
+  animation-delay: calc(var(--tile-index, 0) * -0.19s);
+}
+.days button:nth-child(3n) { border-radius: 43% 34% 46% 37% / 35% 46% 36% 45%; }
+.days button:nth-child(4n) { border-radius: 39% 48% 34% 44% / 45% 34% 48% 37%; }
+.days button:nth-child(5n) { border-radius: 48% 37% 43% 32% / 38% 48% 34% 46%; }
+.days button:nth-child(7n) { border-radius: 36% 46% 39% 48% / 46% 37% 44% 34%; }
+.days button:before {
+  content: "✿";
+  position:absolute;
+  right:10px;top:8px;
+  font-size:clamp(.55rem,1vw,.78rem);
+  line-height:1;
+  color:rgba(185,133,119,.38);
+  opacity:.8;
+  transition:transform .35s ease,color .35s ease;
+}
+.days button .day-number {
+  left:50%;top:50%;
+  transform:translate(-50%,-53%);
+  font-size:clamp(1.15rem,2vw,1.55rem);
+  color:inherit;
+}
+.days button .letter-mark { right:50%;bottom:7px;transform:translateX(50%);font-size:.9rem;opacity:.75; }
+.days button.unlocked:hover {
+  z-index:2;
+  border:0;
+  transform:translateY(-6px) rotate(-2deg) scale(1.055);
+  background:linear-gradient(145deg,#FFFDF8,#F0DCD8);
+  box-shadow:10px 14px 24px rgba(145,101,99,.2),-5px -5px 15px rgba(255,255,255,.9),inset 1px 1px 0 #fff;
+}
+.days button.unlocked:hover:before { transform:rotate(35deg) scale(1.45);color:#B87970; }
+.days button.locked {
+  color:#B5A18D;
+  background:linear-gradient(145deg,#F0E6D9,#E7D9C9);
+  box-shadow:inset 5px 5px 11px rgba(163,137,115,.16),inset -5px -5px 11px rgba(255,255,255,.68);
+  opacity:.88;
+}
+.days button.locked:after {
+  inset:5px;
+  border:1px dashed rgba(169,139,115,.28);
+  border-radius:inherit;
+}
+.days button.locked:before { content:"✧";color:#B28D7D;opacity:.75; }
+.days button.locked .seal { display:none; }
+.days button.today {
+  color:#fffaf5;
+  border:0;
+  background:linear-gradient(145deg,#BD8580,#93636D);
+  box-shadow:8px 9px 19px rgba(137,87,91,.24),inset 1px 1px 2px rgba(255,255,255,.34);
+}
+.days button.today:before { color:#F8E8CB; }
+.days button.today .day-number { color:#fffaf5; }
+.days button.visited:not(.today) {
+  background:linear-gradient(145deg,#F7E4DF,#EBCFC8);
+  box-shadow:inset 3px 3px 8px rgba(171,119,112,.12),inset -3px -3px 8px rgba(255,255,255,.72),5px 6px 12px rgba(153,126,106,.1);
+}
+.days button.visited:not(.today):after {
+  content:"♥";position:absolute;right:8px;bottom:5px;left:auto;top:auto;
+  border:0;color:#B77D79;font-size:.55rem;opacity:.9;
+}
+@keyframes sandTileFloat {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-2px) rotate(.35deg); }
+}
+.reason-card {
+  height:clamp(205px,19vw,245px);
+  filter:drop-shadow(7px 10px 12px rgba(128,100,84,.1));
+}
+.card-front,.card-back {
+  border:1px solid rgba(255,255,255,.78);
+  border-radius: 34% 22% 31% 25% / 20% 30% 22% 32%;
+  padding:clamp(18px,2vw,25px);
+  box-shadow:7px 8px 18px rgba(153,126,106,.14),-6px -6px 16px rgba(255,255,255,.82),inset 1px 1px 0 rgba(255,255,255,.9);
+}
+.card-front { background:linear-gradient(145deg,#FFF9F0,#F0E2D4); }
+.card-front:after { right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#E8C7BD 0 18%,transparent 21%); }
+.card-back { background:linear-gradient(145deg,#A87679,#704A57);color:#fffaf5; }
+.reason-card:hover { transform:translateY(-5px) rotate(-.7deg); }
+.reason-card:focus-visible,.days button:focus-visible,.mini-envelope:focus-visible {
+  outline:3px solid #BD8B66;outline-offset:5px;
+}
+.envelope-grid .mini-envelope {
+  border:1px solid rgba(255,255,255,.82);
+  border-radius: 18px 34px 22px 30px;
+  background:linear-gradient(145deg,#FFF9F0,#EBDCCF);
+  box-shadow:8px 9px 18px rgba(153,126,106,.15),-7px -7px 16px rgba(255,255,255,.85),inset 1px 1px 0 rgba(255,255,255,.95);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.envelope-grid .mini-envelope:nth-child(3n) { border-radius:34px 18px 30px 22px; }
+.envelope-grid .mini-envelope:hover { transform:translateY(-7px) rotate(1deg);box-shadow:12px 15px 24px rgba(153,126,106,.19),-5px -5px 15px rgba(255,255,255,.85); }
+.floating-music-control {
+  background:linear-gradient(145deg,#FFF9F0,#E9D9C9);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:7px 8px 18px rgba(153,126,106,.2),-5px -5px 14px rgba(255,255,255,.85),inset 1px 1px 0 rgba(255,255,255,.95);
+}
+.music-invitation {
+  border-radius:999px;
+  background:linear-gradient(145deg,#FFF9F0,#E9D9C9);
+  box-shadow:7px 8px 18px rgba(153,126,106,.2),-5px -5px 14px rgba(255,255,255,.85);
+}
+@media(max-width:520px) {
+  .calendar-shell { border-radius:28px 20px 30px 22px;padding:18px 10px; }
+  .days { gap:6px; }
+  .days button { min-height:48px; }
+  .days button:before { right:5px;top:5px;font-size:.55rem; }
+  .days button .day-number { font-size:1rem; }
+  .days button .letter-mark { bottom:4px;font-size:.72rem; }
+  .reason-card { height:185px; }
+  .card-front,.card-back { border-radius:28% 18% 26% 20% / 18% 25% 18% 27%;padding:14px; }
+  .card-front span { font-size:1rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .days button { animation:none!important; }
+  .days button.unlocked:hover,.reason-card:hover,.envelope-grid .mini-envelope:hover { transform:none; }
+}
