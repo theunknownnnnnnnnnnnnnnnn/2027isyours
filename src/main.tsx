@@ -894,18 +894,19 @@ function App() {
 
   const playSoundtrack = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !musicAvailable) return false;
     try {
-      audio.volume = 0;
       audio.muted = false;
+      audio.volume = 0.35;
       await audio.play();
       setMuted(false);
       setMusicInvitation(false);
       localStorage.setItem('little-universe-music-preference','enabled');
-      fadeVolume(0.35);
+      return true;
     } catch {
       setMuted(true);
       setMusicInvitation(true);
+      return false;
     }
   };
 
@@ -920,8 +921,9 @@ function App() {
   useEffect(() => {
     const audio = new Audio(LITTLE_UNIVERSE_SOUNDTRACK);
     audio.loop = true;
+    audio.autoplay = true;
     audio.preload = 'auto';
-    audio.volume = 0;
+    audio.volume = 0.35;
     audioRef.current = audio;
     const handleError = () => {
       setMusicAvailable(false);
@@ -929,9 +931,33 @@ function App() {
       setMuted(true);
     };
     audio.addEventListener('error',handleError);
+
+    // Attempt audible autoplay as soon as the site mounts. Browsers may block
+    // sound until a visitor gesture; if so, resume on the first tap/key anywhere.
     const preference = localStorage.getItem('little-universe-music-preference');
-    if (preference !== 'muted') void playSoundtrack();
+    const shouldStart = preference !== 'muted';
+    const resumeOnGesture = () => {
+      if (!shouldStart || !audio.paused) return;
+      void playSoundtrack().then((started) => {
+        if (started) {
+          window.removeEventListener('pointerdown', resumeOnGesture);
+          window.removeEventListener('keydown', resumeOnGesture);
+          window.removeEventListener('touchstart', resumeOnGesture);
+        }
+      });
+    };
+    if (shouldStart) {
+      void playSoundtrack();
+      window.addEventListener('pointerdown', resumeOnGesture, { passive: true });
+      window.addEventListener('keydown', resumeOnGesture);
+      window.addEventListener('touchstart', resumeOnGesture, { passive: true });
+    } else {
+      setMuted(true);
+    }
     return () => {
+      window.removeEventListener('pointerdown', resumeOnGesture);
+      window.removeEventListener('keydown', resumeOnGesture);
+      window.removeEventListener('touchstart', resumeOnGesture);
       stopFade();
       audio.removeEventListener('error',handleError);
       audio.pause();
@@ -972,8 +998,8 @@ function App() {
       <span className="music-note" aria-hidden="true">♪</span>
       <span className="sound-waves" aria-hidden="true"><i/><i/><i/></span>
     </button>}
-    {musicInvitation && <button className="music-invitation" onClick={toggleMute}>
-      <span>A little music for your little universe ♡</span>
+    {musicInvitation && <button className="music-invitation" onClick={toggleMute} aria-label="Start the background soundtrack">
+      <span>Your little universe is ready. Tap anywhere to let the music begin ♡</span>
       <b aria-hidden="true">Play</b>
     </button>}
     <main id="top">
