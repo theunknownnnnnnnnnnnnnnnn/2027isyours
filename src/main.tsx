@@ -572,7 +572,7 @@ function generateLetter(index: number, d: Date) {
     title: `${monthNames[d.getMonth()].toUpperCase()} ${d.getDate()}, 2027`,
     theme: themes[index % themes.length],
     expression,
-    note: [opening, observation, idea, reflection, closing].join('\\n\\n'),
+    note: [opening, observation, idea, reflection, closing].join('\n\n'),
     signoff: signoffs[index % signoffs.length],
   };
 }
