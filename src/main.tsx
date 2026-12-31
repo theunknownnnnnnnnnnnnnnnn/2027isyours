@@ -1010,9 +1010,9 @@ function App() {
       <section
         className="hero"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(250,248,255,.91) 40%, rgba(250,248,255,.54) 68%, rgba(250,248,255,.12) 100%), url('${assetUrl('images/hero-sunflower-optimized.jpg')}')`,
-          backgroundPosition: 'center 38%',
-          backgroundSize: 'cover',
+          backgroundImage: `linear-gradient(90deg, rgba(250,247,240,.98) 0%, rgba(250,247,240,.92) 50%, rgba(250,247,240,.38) 72%, rgba(250,247,240,.12) 100%), url('${assetUrl('images/hero-sunflower-optimized.jpg')}')`,
+          backgroundPosition: 'right bottom',
+          backgroundSize: 'auto 100%, cover',
           backgroundRepeat: 'no-repeat',
         }}
       >
