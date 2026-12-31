@@ -1468,3 +1468,10 @@ body {
     line-height:1.4 !important;
   }
 }
+
+/* A tiny love note appears wherever she taps open space. */
+.love-click-popups{position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:none}
+.love-click-popup{position:absolute;display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border:1px solid rgba(174,151,215,.45);border-radius:999px;background:rgba(255,255,255,.96);color:#78619D;box-shadow:0 8px 24px rgba(94,72,132,.18),0 0 0 4px rgba(255,255,255,.35);font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--love-tilt,0deg));animation:loveClickBloom 1.5s cubic-bezier(.18,.75,.25,1) forwards}
+.love-click-popup i{color:#B58BCF;font-family:serif;font-style:normal;font-size:1.05rem}
+@keyframes loveClickBloom{0%{opacity:0;transform:translate(-50%,-35%) scale(.55) rotate(var(--love-tilt,0deg))}18%{opacity:1;transform:translate(-50%,-65%) scale(1.08) rotate(var(--love-tilt,0deg))}72%{opacity:1;transform:translate(-50%,-100%) scale(1) rotate(var(--love-tilt,0deg))}100%{opacity:0;transform:translate(-50%,-145%) scale(.94) rotate(var(--love-tilt,0deg))}}
+@media(prefers-reduced-motion:reduce){.love-click-popup{animation-duration:.8s}}

@@ -826,7 +826,25 @@ function LetterModal({letter,onClose}:{letter:any,onClose:()=>void}) {
   </div>
 }
 
+type LovePopup = { id:number; x:number; y:number; tilt:number };
+
 function App() {
+  const [lovePopups,setLovePopups] = useState<LovePopup[]>([]);
+  const lovePopupId = useRef(0);
+
+  useEffect(() => {
+    const showLoveOnBlankSpace = (event:MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('button,a,input,textarea,select,[role="button"],[role="dialog"],.modal-backdrop,.photo-lightbox,.floating-music-control,.music-invitation')) return;
+      const id = ++lovePopupId.current;
+      const popup = {id,x:event.clientX,y:event.clientY,tilt:(Math.random()*12)-6};
+      setLovePopups(current => [...current.slice(-7),popup]);
+      window.setTimeout(() => setLovePopups(current => current.filter(item => item.id !== id)),1500);
+    };
+    document.addEventListener('click',showLoveOnBlankSpace);
+    return () => document.removeEventListener('click',showLoveOnBlankSpace);
+  },[]);
   const [showNewYear,setShowNewYear] = useState(() =>
     isNewYearWelcomeWindow() && localStorage.getItem('sunflower-new-year-2027-dismissed') !== 'done'
   );
@@ -991,6 +1009,9 @@ function App() {
   };
 
   return <>
+    <div className="love-click-popups" aria-live="off" aria-hidden="true">
+      {lovePopups.map(popup => <span key={popup.id} className="love-click-popup" style={{left:popup.x,top:popup.y,'--love-tilt':`${popup.tilt}deg`} as React.CSSProperties}>I love you <i>♡</i></span>)}
+    </div>
     {showNewYear && <NewYearWelcome onClose={closeNewYear}/>}
     {showIntro && <Intro onClose={closeIntro}/>}
     <header className="nav"><a href="#top">365 / 2027</a><span>To Miss Sunflower ♡</span></header>
