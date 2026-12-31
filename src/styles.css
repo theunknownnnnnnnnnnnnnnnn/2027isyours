@@ -1292,3 +1292,127 @@ body {
     transform:translateX(-50%) rotate(1.5deg);
   }
 }
+
+
+/* FINAL HERO PHOTO LAYOUT
+   One source asset is used for both the CSS background and this foreground image.
+   Do not reuse the old portrait-art / portrait-frame rules here. */
+.hero {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,0.92fr) !important;
+  align-items:center !important;
+  gap:clamp(28px,4vw,72px) !important;
+  min-height:760px !important;
+  height:auto !important;
+  max-height:none !important;
+  padding:120px clamp(28px,6vw,100px) 72px !important;
+  overflow:hidden;
+}
+.hero-copy {
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  max-width:720px !important;
+  min-width:0;
+  z-index:5;
+}
+.hero-photo-duplicate {
+  grid-column:2;
+  grid-row:1;
+  position:relative;
+  z-index:4;
+  width:100%;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.hero-photo-frame {
+  position:relative !important;
+  inset:auto !important;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  width:100% !important;
+  max-width:680px;
+  height:auto !important;
+  min-height:0 !important;
+  padding:12px !important;
+  margin:0;
+  overflow:visible !important;
+  border:1px solid rgba(174,157,215,.62) !important;
+  border-radius:28px 28px 110px 28px !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:0 28px 65px rgba(82,66,119,.19),0 0 0 9px rgba(255,255,255,.52) !important;
+  transform:rotate(1deg);
+  cursor:zoom-in;
+}
+.hero-photo-frame img {
+  display:block !important;
+  position:static !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:min(68vh,680px) !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  border-radius:19px 19px 88px 19px;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:none !important;
+}
+.hero-photo-caption {
+  display:block;
+  margin-top:20px;
+  padding:8px 18px;
+  border-radius:999px;
+  color:#655386;
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(174,157,215,.38);
+  box-shadow:0 8px 22px rgba(82,66,119,.08);
+  font-family:'Parisienne',cursive;
+  font-size:1.55rem;
+  transform:rotate(-2deg);
+}
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    gap:26px !important;
+    min-height:0 !important;
+    padding:104px 6vw 52px !important;
+  }
+  .hero-copy { grid-column:1;grid-row:1;max-width:90vw !important; }
+  .hero-photo-duplicate {
+    grid-column:1;grid-row:2;
+    width:min(100%,700px);
+    justify-self:center;
+    padding:10px;
+  }
+  .hero-photo-frame { max-width:620px;width:100% !important; }
+  .hero-photo-frame img { max-height:58vh !important; }
+}
+@media(max-width:520px) {
+  .hero {
+    padding:94px 5vw 40px !important;
+    gap:16px !important;
+    background-position:64% center !important;
+  }
+  .hero-copy { width:100%;max-width:100% !important; }
+  .hero-photo-duplicate { padding:6px;width:100%; }
+  .hero-photo-frame {
+    width:100% !important;
+    padding:8px !important;
+    border-radius:20px 20px 66px 20px !important;
+  }
+  .hero-photo-frame img {
+    width:auto !important;
+    max-width:100% !important;
+    max-height:48vh !important;
+    border-radius:13px 13px 52px 13px;
+  }
+  .hero-photo-caption { margin-top:12px;font-size:1.35rem; }
+  .hero .year-mark { display:none; }
+}
