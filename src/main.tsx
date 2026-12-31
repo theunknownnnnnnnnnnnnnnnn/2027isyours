@@ -1022,16 +1022,11 @@ function App() {
           <p className="hero-support">365 days. 365 little reminders. All for you, Miss Sunflower.</p>
           <a className="text-link" href="#calendar">Enter your little universe <span>↓</span></a>
         </div>
-        <div className="hero-art portrait-art" aria-label="Portrait of Miss Sunflower">
-          <div className="portrait-sunbeam" />
-          <button className="portrait-frame" onClick={()=>setPhotoViewer(assetUrl('images/hero-sunflower-optimized.jpg'))} aria-label="View Miss Sunflower portrait">
-            <img src={assetUrl('images/hero-sunflower-optimized.jpg')} alt="The original hero photograph" />
-            <span className="portrait-caption">Miss Sunflower</span>
+        <div className="hero-photo-duplicate">
+          <button className="hero-photo-frame" onClick={()=>setPhotoViewer(assetUrl('images/hero-sunflower-optimized.jpg'))} aria-label="View the original hero photograph">
+            <img src={assetUrl('images/hero-sunflower-optimized.jpg')} alt="The same photograph used in the hero background" />
           </button>
-          <span className="portrait-botanical botanical-left">❧</span>
-          <span className="portrait-botanical botanical-right">✿</span>
-          <span className="portrait-petal pp1"/><span className="portrait-petal pp2"/><span className="portrait-petal pp3"/>
-          <span className="portrait-goldring" />
+          <span className="hero-photo-caption">Miss Sunflower ♡</span>
         </div>
         <div className="year-mark"><small>365 DAYS OF LOVE</small><span>2027</span><p>Your year. Your little universe. Your daily reminder.</p></div>
       </section>
