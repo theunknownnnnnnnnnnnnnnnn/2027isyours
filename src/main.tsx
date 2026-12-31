@@ -998,6 +998,10 @@ function App() {
       <span className="music-note" aria-hidden="true">♪</span>
       <span className="sound-waves" aria-hidden="true"><i/><i/><i/></span>
     </button>}
+    {musicAvailable && muted && <div className="music-press-hint" aria-hidden="true">
+      <span className="music-press-label">press me</span>
+      <span className="music-press-arrow">↘</span>
+    </div>}
     {musicInvitation && <button className="music-invitation" onClick={toggleMute} aria-label="Start the background soundtrack">
       <span>Your little universe is ready. Tap anywhere to let the music begin ♡</span>
       <b aria-hidden="true">Play</b>
@@ -1006,9 +1010,9 @@ function App() {
       <section
         className="hero"
         style={{
-          backgroundImage: `linear-gradient(90deg,rgba(250,247,240,.98) 0%,rgba(250,247,240,.92) 50%,rgba(250,247,240,.38) 72%,rgba(250,247,240,.12) 100%), url('${assetUrl('images/hero-sunflower-optimized.jpg')}')`,
-          backgroundPosition: 'right bottom',
-          backgroundSize: 'auto 100%, cover',
+          backgroundImage: 'radial-gradient(ellipse at 78% 46%, rgba(222,211,250,.46), transparent 42%), linear-gradient(135deg, #FFFFFF 0%, #F8F6FF 54%, #EEE9FC 100%)',
+          backgroundPosition: 'center',
+          backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
         }}
       >
