@@ -1024,8 +1024,8 @@ function App() {
         </div>
         <div className="hero-art portrait-art" aria-label="Portrait of Miss Sunflower">
           <div className="portrait-sunbeam" />
-          <button className="portrait-frame" onClick={()=>setPhotoViewer(sunflowerPhotos[0])} aria-label="View Miss Sunflower portrait">
-            <img src={sunflowerPhotos[0]} alt="Miss Sunflower" />
+          <button className="portrait-frame" onClick={()=>setPhotoViewer(assetUrl('images/hero-sunflower-optimized.jpg'))} aria-label="View Miss Sunflower portrait">
+            <img src={assetUrl('images/hero-sunflower-optimized.jpg')} alt="The original hero photograph" />
             <span className="portrait-caption">Miss Sunflower</span>
           </button>
           <span className="portrait-botanical botanical-left">❧</span>
