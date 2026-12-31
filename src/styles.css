@@ -1192,3 +1192,33 @@ body {
   .moon { right:7% !important;top:24px !important;width:70px;height:70px;opacity:.45; }
   .star-note { bottom:32px;padding:18px 20px;font-size:1.15rem; }
 }
+
+
+/* Match the original hero composition: full-height background photograph, not a separate image card. */
+.hero {
+  background-image:
+    linear-gradient(90deg,rgba(250,247,240,.96) 0%,rgba(250,247,240,.88) 43%,rgba(250,247,240,.32) 70%,rgba(250,247,240,.08) 100%),
+    url('/2027isyours/images/hero-sunflower-optimized.jpg') !important;
+  background-position:right bottom !important;
+  background-size:auto 100%,cover !important;
+  background-repeat:no-repeat !important;
+}
+.portrait-art { display:none !important;visibility:hidden !important; }
+@media(max-width:900px) {
+  .hero {
+    background-image:
+      linear-gradient(180deg,rgba(250,247,240,.96) 0%,rgba(250,247,240,.82) 42%,rgba(250,247,240,.24) 100%),
+      url('/2027isyours/images/hero-sunflower-optimized.jpg') !important;
+    background-position:64% center !important;
+    background-size:cover !important;
+  }
+}
+@media(max-width:520px) {
+  .hero {
+    background-image:
+      linear-gradient(180deg,rgba(250,247,240,.96) 0%,rgba(250,247,240,.82) 40%,rgba(250,247,240,.22) 100%),
+      url('/2027isyours/images/hero-sunflower-optimized.jpg') !important;
+    background-position:64% center !important;
+    background-size:cover !important;
+  }
+}
