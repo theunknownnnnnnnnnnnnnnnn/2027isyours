@@ -1074,3 +1074,121 @@ body {
     animation:portraitRevealCenter 1.4s cubic-bezier(.2,.8,.2,1);
   }
 }
+
+
+/* Restore the original hero background photograph (not the separate portrait card). */
+.hero {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  background-image:
+    linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(250,248,255,.91) 40%,rgba(250,248,255,.54) 68%,rgba(250,248,255,.12) 100%),
+    url('/2027isyours/images/hero-sunflower-optimized.jpg') !important;
+  background-size:cover !important;
+  background-position:center 38% !important;
+  background-repeat:no-repeat !important;
+}
+.hero-copy {
+  width:min(720px,58vw);
+  max-width:720px;
+  margin-right:auto;
+  align-self:center;
+  text-shadow:0 2px 22px rgba(255,255,255,.82);
+}
+.portrait-art { display:none !important;visibility:hidden !important; }
+@media(max-width:900px) {
+  .hero {
+    min-height:760px;
+    grid-template-columns:1fr;
+    background-image:
+      linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(250,248,255,.88) 43%,rgba(250,248,255,.35) 100%),
+      url('/2027isyours/images/hero-sunflower-optimized.jpg') !important;
+    background-position:center 42% !important;
+  }
+  .hero-copy { width:min(720px,90vw);max-width:90vw; }
+}
+@media(max-width:520px) {
+  .hero {
+    min-height:720px;
+    background-image:
+      linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(250,248,255,.9) 44%,rgba(250,248,255,.3) 100%),
+      url('/2027isyours/images/hero-sunflower-optimized.jpg') !important;
+    background-position:58% center !important;
+  }
+  .hero-copy { width:100%;max-width:100%; }
+}
+
+/* Give the night-sky message its own clear space; keep the moon and stars behind it. */
+.night-section {
+  min-height:760px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:142px 6vw 110px;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(119,102,158,.38),transparent 58%),
+    linear-gradient(145deg,#29243B 0%,#403653 58%,#302A46 100%) !important;
+}
+.night-section:after { z-index:0;pointer-events:none; }
+.night-heading {
+  position:relative !important;
+  z-index:4 !important;
+  inset:auto !important;
+  transform:none !important;
+  width:min(1080px,88vw) !important;
+  max-width:1080px;
+  margin:0 auto !important;
+  padding:12px 0 0;
+  text-align:center !important;
+}
+.night-heading .eyebrow {
+  color:#D9CCF2 !important;
+  margin-bottom:22px;
+  text-align:center;
+}
+.night-heading h2 {
+  width:100%;
+  max-width:1050px;
+  margin:0 auto;
+  color:#FBF9FF;
+  font-size:clamp(2.5rem,4.5vw,4.7rem) !important;
+  line-height:1.08 !important;
+  letter-spacing:-.025em;
+  font-weight:500;
+  text-align:center !important;
+  text-wrap:balance;
+}
+.moon {
+  z-index:1;
+  top:45px !important;
+  right:9% !important;
+  width:112px;
+  height:112px;
+  opacity:.72;
+  pointer-events:none;
+}
+.constellation,.stars { position:absolute;inset:0;z-index:2;pointer-events:none; }
+.stars button { z-index:2;pointer-events:auto; }
+.star-note {
+  z-index:6;
+  top:auto;
+  bottom:72px;
+  max-width:min(460px,88vw);
+  border:1px solid rgba(206,190,239,.5);
+  border-radius:22px 22px 22px 6px;
+  box-shadow:0 18px 50px rgba(13,10,25,.28);
+}
+@media(max-width:900px) {
+  .night-section { min-height:680px;padding:125px 6vw 90px; }
+  .night-heading { width:90vw !important; }
+  .night-heading h2 { font-size:clamp(2.35rem,6vw,3.6rem) !important; }
+  .moon { right:5% !important;top:30px !important;width:88px;height:88px; }
+}
+@media(max-width:520px) {
+  .night-section { min-height:660px;padding:118px 7vw 85px; }
+  .night-heading { width:100% !important;padding-top:10px; }
+  .night-heading h2 { font-size:clamp(2.1rem,9vw,2.8rem) !important;line-height:1.1 !important; }
+  .night-heading .eyebrow { font-size:.62rem;letter-spacing:.2em; }
+  .moon { right:7% !important;top:24px !important;width:70px;height:70px;opacity:.45; }
+  .star-note { bottom:32px;padding:18px 20px;font-size:1.15rem; }
+}
