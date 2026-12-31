@@ -923,7 +923,6 @@ function App() {
     audio.loop = true;
     audio.autoplay = true;
     audio.preload = 'auto';
-    audio.playsInline = true;
     audio.volume = 0.35;
     audioRef.current = audio;
     const handleError = () => {
