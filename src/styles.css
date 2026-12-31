@@ -1416,3 +1416,55 @@ body {
   .hero-photo-caption { margin-top:12px;font-size:1.35rem; }
   .hero .year-mark { display:none; }
 }
+
+
+/* Keep the scrapbook reminder above every overlapping photograph. */
+.scrapbook {
+  position:relative;
+  isolation:isolate;
+}
+.scrap-frame {
+  z-index:1;
+}
+.scrap-frame:hover {
+  z-index:4;
+}
+.scrap-note-one {
+  position:absolute !important;
+  z-index:20 !important;
+  color:#51436F !important;
+  background:rgba(255,255,255,.98) !important;
+  border:1px solid rgba(169,150,211,.62) !important;
+  box-shadow:0 18px 42px rgba(82,66,119,.2),0 0 0 5px rgba(255,255,255,.58) !important;
+  isolation:isolate;
+}
+.scrap-note-one small {
+  display:block;
+  color:#8065A8 !important;
+  position:relative;
+  z-index:1;
+}
+.scrap-note-one p {
+  position:relative;
+  z-index:1;
+  color:#51436F !important;
+  margin:10px 0 0;
+  line-height:1.42;
+}
+@media(max-width:900px) {
+  .scrap-note-one { z-index:20 !important; }
+}
+@media(max-width:520px) {
+  .scrapbook { isolation:isolate; }
+  .scrap-note-one {
+    z-index:20 !important;
+    top:430px !important;
+    right:2% !important;
+    width:min(76%,290px) !important;
+    padding:18px 18px 20px !important;
+  }
+  .scrap-note-one p {
+    font-size:1.12rem !important;
+    line-height:1.4 !important;
+  }
+}
