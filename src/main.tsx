@@ -1010,8 +1010,8 @@ function App() {
       <section
         className="hero"
         style={{
-          backgroundImage: 'radial-gradient(ellipse at 78% 46%, rgba(222,211,250,.46), transparent 42%), linear-gradient(135deg, #FFFFFF 0%, #F8F6FF 54%, #EEE9FC 100%)',
-          backgroundPosition: 'center',
+          backgroundImage: `linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(250,248,255,.91) 40%, rgba(250,248,255,.54) 68%, rgba(250,248,255,.12) 100%), url('${assetUrl('images/hero-sunflower-optimized.jpg')}')`,
+          backgroundPosition: 'center 38%',
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
         }}
