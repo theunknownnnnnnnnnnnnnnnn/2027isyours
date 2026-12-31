@@ -1065,3 +1065,12 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .music-press-hint { animation:none; }
 }
+
+@media(min-width:521px) and (max-width:900px) {
+  .portrait-frame {
+    left:50%;
+    right:auto;
+    transform:translateX(-50%) rotate(1.5deg);
+    animation:portraitRevealCenter 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+}
